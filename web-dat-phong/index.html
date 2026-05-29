@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Homestay - Danh Sách Phòng & Đặt Phòng</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; line-height: 1.6; padding-bottom: 60px; }
+        header { background: #2c3e50; color: white; padding: 25px 20px; text-align: center; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .hero-img { width: 100%; height: 400px; object-fit: cover; border-radius: 8px; }
+        
+        .section-title { text-align: center; font-size: 26px; color: #2c3e50; margin: 40px 0 25px 0; position: relative; padding-bottom: 10px; }
+        .section-title::after { content: ''; width: 50px; height: 3px; background: #3498db; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+        
+        /* ===== KHU VỰC DANH SÁCH PHÒNG KÈM ẢNH ===== */
+        .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .room-card { background: white; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.05); transition: 0.3s; }
+        .room-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .room-card img { width: 100%; height: 220px; object-fit: cover; }
+        .room-card-content { padding: 20px; }
+        .room-card-title { font-size: 20px; color: #2c3e50; margin-bottom: 8px; font-weight: bold; }
+        .room-card-desc { font-size: 14px; color: #7f8c8d; margin-bottom: 15px; min-height: 42px; }
+        .room-card-meta { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #eee; padding-top: 15px; }
+        .room-card-price { font-size: 18px; color: #e74c3c; font-weight: bold; }
+        .room-card-price span { text-decoration: line-through; color: #95a5a6; font-size: 13px; margin-left: 5px; font-weight: normal; }
+        .room-card-capacity { font-size: 13px; color: #34495e; background: #e8f4fd; padding: 4px 10px; border-radius: 20px; }
+
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .feature-item { background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center; border-left: 5px solid #3498db; }
+        .booking-form { background: #f9f9f9; padding: 25px; border-radius: 8px; border: 1px solid #ddd; margin-top: 30px; }
+        .booking-form h3 { margin-bottom: 20px; color: #2c3e50; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-submit { width: 100%; background: #27ae60; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-submit:hover { background: #219150; }
+        footer { text-align: center; padding: 20px; color: #7f8c8d; font-size: 14px; margin-top: 40px; border-top: 1px solid #eee; }
+
+        /* ===== NÚT BONG BÓNG CHAT NỔI ===== */
+        .chat-buttons { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; }
+        .chat-btn { width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.2s; }
+        .chat-btn:hover { transform: scale(1.1); }
+        .btn-zalo { background: #0068ff; }
+        .btn-messenger { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+        .chat-btn img { width: 32px; height: 32px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>COZY HOMESTAY</h1>
+        <p>Không gian yên bình - Trải nghiệm tuyệt vời</p>
+    </header>
+
+    <div class="container">
+        <!-- Ảnh Bìa Chính -->
+        <img src="https://unsplash.com" alt="Không gian Homestay" class="hero-img">
+
+        <!-- Tiện ích chung -->
+        <div class="features">
+            <div class="feature-item">🌐 Wi-Fi Tốc Độ Cao</div>
+            <div class="feature-item">❄️ Điều Hòa Khử Khuẩn</div>
+            <div class="feature-item">☕ Nước Suối Miễn Phí</div>
+            <div class="feature-item">🛵 Cho Thuê Xe Máy</div>
+        </div>
+
+        <!-- DANH SÁCH PHÒNG CHI TIẾT -->
+        <h3 class="section-title">DANH SÁCH PHÒNG & GIÁ ƯU ĐÃI</h3>
+        <div class="room-grid">
+            
+            <!-- Phòng 1 -->
+            <div class="room-card">
+                <!-- Thay link ảnh phòng đơn của bạn vào đây -->
+                <img src="https://unsplash.com" alt="Phòng Superior">
+                <div class="room-card-content">
+                    <div class="room-card-title">Phòng Superior (Đơn)</div>
+                    <div class="room-card-desc">Phòng nhỏ gọn, yên tĩnh, phù hợp cho người đi công tác hoặc du lịch một mình.</div>
+                    <div class="room-card-meta">
+                        <div class="room-card-price">290.000 đ<span>400k</span></div>
+                        <div class="room-card-capacity">👤 1 Người</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phòng 2 -->
+            <div class="room-card">
+                <!-- Thay link ảnh phòng đôi của bạn vào đây -->
+                <img src="https://unsplash.com" alt="Phòng Deluxe View Biển">
+                <div class="room-card-content">
+                    <div class="room-card-title">Phòng Deluxe (Đôi - View Biển)</div>
+                    <div class="room-card-desc">Không gian lãng mạn cho cặp đôi với ban công hướng thẳng ra biển, đầy đủ tiện nghi.</div>
+                    <div class="room-card-meta">
+                        <div class="room-card-price">550.000 đ<span>800k</span></div>
+                        <div class="room-card-capacity">👤 2 Người</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phòng 3 -->
+            <div class="room-card">
+                <!-- Thay link ảnh phòng gia đình của bạn vào đây -->
+                <img src="https://unsplash.com" alt="Phòng Family Suite">
+                <div class="room-card-content">
+                    <div class="room-card-title">Phòng Family Suite (Gia Đình)</div>
+                    <div class="room-card-desc">Bao gồm 2 giường đôi lớn rộng rãi, không gian sinh hoạt chung thoải mái cho cả nhà.</div>
+                    <div class="room-card-meta">
+                        <div class="room-card-price">890.000 đ<span>1.2Tr</span></div>
+                        <div class="room-card-capacity">👤 4 Người</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FORM ĐẶT PHÒNG -->
+        <div class="booking-form">
+            <h3>Đặt Phòng Giữ Chỗ Ngay</h3>
+            <form action="https://formspree.io" method="POST">
+                <div class="form-group">
+                    <label>Họ và Tên:</label>
+                    <input type="text" name="name" placeholder="Nguyễn Văn A" required>
+                </div>
+                <div class="form-group">
+                    <label>Số Điện Thoại / Zalo:</label>
+                    <input type="tel" name="phone" placeholder="0901234567" required>
+                </div>
+                <div class="form-group">
+                    <label>Chọn Loại Phòng:</label>
+                    <select name="room_type">
+                        <option value="Superior">Phòng Superior (Đơn) - 290k</option>
+                        <option value="Deluxe">Phòng Deluxe (Đôi) - 550k</option>
+                        <option value="Family">Phòng Family (Gia đình) - 890k</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ngày Nhận Phòng:</label>
+                    <input type="date" name="checkin" required>
+                </div>
+                <button type="submit" class="btn-submit">GỬI YÊU CẦU ĐẶT PHÒNG</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Cozy Homestay. Hotline: 090 123 4567 | Địa chỉ: 123 Đường Biển, Đà Nẵng</p>
+    </footer>
+
+    <!-- NÚT BONG BÓNG CHAT NỔI -->
+    <div class="chat-buttons">
+        <a href="https://zalo.me" target="_blank" class="chat-btn btn-zalo" title="Chat Zalo">
+            <img src="https://wikimedia.org" alt="Zalo">
+        </a>
+        <a href="https://m.me" target="_blank" class="chat-btn btn-messenger" title="Chat Messenger">
+            <img src="https://wikimedia.org" alt="Messenger">
+        </a>
+    </div>
+
+</body>
+</html>
